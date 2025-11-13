@@ -1,0 +1,286 @@
+/* ═══════════════════════════════════════════════════════
+   HEADLINE STYLES - VSL Sales Page
+   ═══════════════════════════════════════════════════════ */
+
+/* Main Headline Container */
+.headline-section {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1rem 0.8rem;
+  text-align: center;
+  position: relative;
+  background: transparent;
+}
+
+/* Headline Pre-text (Eyebrow) */
+.headline-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 1rem;
+  opacity: 0.95;
+}
+
+/* Main Headline */
+.headline-main {
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+  margin-bottom: 0;
+  text-transform: none;
+  letter-spacing: -0.3px;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Headline Highlight - "Emotional Switch" */
+.headline-highlight {
+  background: none;
+  padding: 0;
+  position: relative;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-weight: 700;
+  color: #3b82f6 !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+}
+
+/* Headline Emphasis - "89% Faster" */
+.headline-emphasis {
+  color: #3b82f6 !important;
+  font-weight: 700;
+  position: relative;
+  display: inline;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+}
+
+/* Sub-headline */
+.headline-sub {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 auto 0.5rem;
+  max-width: 700px;
+}
+
+/* Decorative underline - REMOVIDO */
+.headline-main::after {
+  display: none;
+}
+
+/* Alternative Headline Style - Box with gradient background */
+.headline-box {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: #ffffff;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 3rem;
+  animation: fadeInUp 1s ease-out 1s both;
+}
+
+.headline-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-gold), var(--accent-red));
+}
+
+.headline-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at top right, rgba(212,175,55,0.1), transparent 50%);
+  pointer-events: none;
+}
+
+.headline-box .headline-main {
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.headline-box .headline-main::after {
+  display: none;
+}
+
+.headline-box .headline-sub {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0;
+}
+
+/* Stats/Numbers in Headline */
+.headline-stat {
+  font-family: var(--font-headline);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 900;
+  color: var(--accent-red);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Badge style for headlines */
+.headline-badge {
+  display: inline-block;
+  background: var(--accent-red);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(187,32,32,0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Three-part headline structure */
+.headline-three-part {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.headline-three-part .part-1 {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.headline-three-part .part-2 {
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 900;
+  color: var(--primary-dark);
+  font-family: var(--font-headline);
+  text-transform: uppercase;
+}
+
+.headline-three-part .part-3 {
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 400;
+  color: var(--text-secondary);
+  max-width: 650px;
+}
+
+/* Urgent headline style */
+.headline-urgent {
+  background: linear-gradient(135deg, #7f1d1d 0%, var(--accent-red) 100%);
+  color: #ffffff;
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  border-left: 5px solid var(--accent-gold);
+  box-shadow: 0 8px 24px rgba(187,32,32,0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.headline-urgent .headline-main {
+  color: #ffffff;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.headline-urgent .headline-main::after {
+  display: none;
+}
+
+/* Proof elements in headline */
+.headline-proof {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.proof-item {
+  text-align: center;
+}
+
+.proof-number {
+  font-family: var(--font-headline);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 900;
+  color: var(--accent-red);
+  display: block;
+  line-height: 1;
+}
+
+.proof-label {
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  color: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.3rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .headline-section {
+    padding: 0.3rem 1rem 0.3rem;
+  }
+
+  .headline-box {
+    padding: 2rem 1.5rem;
+  }
+
+  .headline-proof {
+    gap: 1.5rem;
+  }
+
+  .headline-main {
+    letter-spacing: -0.3px;
+    font-size: clamp(1.4rem, 4.5vw, 2rem);
+    color: #ffffff !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .headline-section {
+    padding: 0.8rem 0.8rem 0.6rem;
+  }
+
+  .headline-main {
+    font-size: clamp(1.25rem, 5vw, 1.7rem);
+    letter-spacing: -0.2px;
+  }
+
+  .headline-eyebrow {
+    letter-spacing: 2px;
+  }
+
+  .headline-proof {
+    gap: 1rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,547 @@
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO DE COMENTÁRIOS ESTILO FACEBOOK
+     Otimizado para Performance - Zero JavaScript
+     ═══════════════════════════════════════════════════════ -->
+
+<style>
+  .comments-wrapper {
+    width: 100%;
+    max-width: 680px;
+    margin: 3rem auto 2rem;
+    padding: 0 1rem;
+  }
+
+  .comments-header {
+    background: #fff;
+    padding: 1.5rem 1.5rem 1rem;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid #dddfe2;
+    border-bottom: none;
+  }
+
+  .comments-count {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    color: #050505;
+    font-weight: 400;
+  }
+
+  .comments-list {
+    background: #fff;
+    border: 1px solid #dddfe2;
+    border-radius: 0 0 8px 8px;
+    padding: 0 1rem 1.5rem;
+  }
+
+  .comment-item {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    animation: fadeInComment 0.5s ease-out;
+  }
+
+  @keyframes fadeInComment {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .comment-avatar {
+    flex-shrink: 0;
+  }
+
+  .comment-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .comment-content {
+    flex: 1;
+  }
+
+  .comment-bubble {
+    background: #f0f2f5;
+    padding: 0.75rem 1rem;
+    border-radius: 18px;
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .comment-author {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #385898;
+    margin-bottom: 0.25rem;
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .comment-author:hover {
+    text-decoration: underline;
+  }
+
+  .comment-text {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: #050505;
+    margin: 0;
+    word-wrap: break-word;
+  }
+
+  .comment-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+    margin-left: 1rem;
+  }
+
+  .comment-meta span {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.75rem;
+    color: #65676b;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .comment-meta span:hover {
+    text-decoration: underline;
+  }
+
+  .comment-meta span::after {
+    content: ' · ';
+    color: #65676b;
+    padding: 0 0.15rem;
+  }
+
+  .comment-meta span:last-of-type::after,
+  .comment-reactions::before {
+    content: '';
+    padding: 0;
+  }
+
+  .comment-time {
+    color: #65676b !important;
+    font-weight: 400 !important;
+    cursor: default !important;
+  }
+
+  .comment-time:hover {
+    text-decoration: none !important;
+  }
+
+  .comment-reactions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+    background: #fff;
+    padding: 0.15rem 0.4rem;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    border: 1px solid #dddfe2;
+  }
+
+  .reaction-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .reaction-count {
+    font-size: 0.75rem;
+    color: #65676b;
+    font-weight: 600;
+    margin-left: 0.15rem;
+  }
+
+  /* Verified Badge */
+  .verified-badge {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: #1877f2;
+    border-radius: 50%;
+    position: relative;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .verified-badge::after {
+    content: '✓';
+    position: absolute;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Responsivo */
+  @media (max-width: 480px) {
+    .comments-wrapper {
+      padding: 0 0.5rem;
+    }
+
+    .comments-header {
+      padding: 1rem;
+    }
+
+    .comments-list {
+      padding: 0 0.75rem 1rem;
+    }
+
+    .comment-item {
+      gap: 0.5rem;
+    }
+
+    .comment-bubble {
+      padding: 0.6rem 0.85rem;
+    }
+
+    .comment-meta {
+      gap: 0.6rem;
+      margin-left: 0.5rem;
+    }
+  }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    .comment-item {
+      animation: none;
+    }
+  }
+</style>
+
+<div class="comments-wrapper">
+  <!-- Header -->
+  <div class="comments-header">
+    <div class="comments-count">Showing 12 of 6,567 comments</div>
+  </div>
+
+  <!-- Lista de Comentários -->
+  <div class="comments-list">
+
+    <!-- Comentário 1 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-1.jpg" alt="Jennifer Martinez" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Jennifer Martinez</span>
+          <p class="comment-text">I was so skeptical at first, but this actually worked! My 7-year-old used to ignore me completely. Now he listens the FIRST time! I can't believe how fast this changed our home. Thank you! 🙏</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">8 min</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">👍</span>
+            <span class="reaction-icon">❤️</span>
+            <span class="reaction-count">127</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 2 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-2.jpg" alt="Sarah Thompson" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Sarah Thompson<span class="verified-badge"></span></span>
+          <p class="comment-text">My daughter has ADHD and nothing worked before. This method is the ONLY thing that got through to her. We went from constant battles to peaceful mornings. I'm crying happy tears! ❤️</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">15 min</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">❤️</span>
+            <span class="reaction-icon">😢</span>
+            <span class="reaction-count">243</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 3 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-3.jpg" alt="Michael Rodriguez" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Michael Rodriguez</span>
+          <p class="comment-text">As a single dad, I struggled SO much with my twin boys. This literally saved my sanity. They're 5 years old and finally starting to listen. Best $47 I've ever spent!</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">23 min</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">👍</span>
+            <span class="reaction-icon">💪</span>
+            <span class="reaction-count">189</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 4 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-4.jpg" alt="Amanda Chen" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Amanda Chen</span>
+          <p class="comment-text">I've tried EVERYTHING - timeouts, rewards, charts, apps... NOTHING worked like this! My 9-year-old was so defiant. Now he actually WANTS to help around the house. I'm speechless! 🤯</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">31 min</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">😮</span>
+            <span class="reaction-icon">❤️</span>
+            <span class="reaction-count">312</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 5 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-5.jpg" alt="David Patterson" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">David Patterson</span>
+          <p class="comment-text">My wife showed me this and I was like "yeah right, another scam". But holy crap, it WORKS! Our 6-year-old listens now without us yelling. My wife is a genius for finding this! 😂</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">47 min</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">😂</span>
+            <span class="reaction-icon">👍</span>
+            <span class="reaction-count">156</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 6 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-6.jpg" alt="Lisa Anderson" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Lisa Anderson<span class="verified-badge"></span></span>
+          <p class="comment-text">I'm a teacher and I've been using these techniques with my students too! Not just my own kids. The change in classroom behavior has been INCREDIBLE. Every parent needs this!</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">1 h</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">❤️</span>
+            <span class="reaction-icon">🎓</span>
+            <span class="reaction-count">421</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 7 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-7.jpg" alt="Robert Johnson" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Robert Johnson</span>
+          <p class="comment-text">Tried this yesterday with my 4-year-old and I'm blown away. He actually cleaned his room WITHOUT me asking 10 times! Is this real life?? 😱</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">1 h</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">😱</span>
+            <span class="reaction-icon">🎉</span>
+            <span class="reaction-count">267</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 8 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-8.jpg" alt="Emily White" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Emily White</span>
+          <p class="comment-text">My therapist recommended this and WOW. My son has ODD (Oppositional Defiant Disorder) and this is the ONLY thing that's worked in 3 years. Thank you so much! 🙏❤️</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">2 h</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">❤️</span>
+            <span class="reaction-icon">🙏</span>
+            <span class="reaction-count">389</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 9 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-9.jpg" alt="Carlos Mendez" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Carlos Mendez</span>
+          <p class="comment-text">I work night shifts and only see my kids in the mornings. Used to be chaos. Now they get ready for school without fighting! My wife thinks I'm a miracle worker 😂</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">2 h</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">😂</span>
+            <span class="reaction-icon">💪</span>
+            <span class="reaction-count">178</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 10 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-10.jpg" alt="Rachel Green" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Rachel Green<span class="verified-badge"></span></span>
+          <p class="comment-text">My 8-year-old daughter watches this with me and she ASKED to follow the techniques! She's helping her little brother behave better too. This is life-changing! 💕</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">3 h</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">❤️</span>
+            <span class="reaction-icon">🌟</span>
+            <span class="reaction-count">295</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 11 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-11.jpg" alt="Thomas Brown" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Thomas Brown</span>
+          <p class="comment-text">Worth every penny! I was spending $200/week on parenting coaches and nothing helped. This $47 program did more in 3 days than months of coaching! THANK YOU! 🙌</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">3 h</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">🙌</span>
+            <span class="reaction-icon">💯</span>
+            <span class="reaction-count">412</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comentário 12 -->
+    <div class="comment-item">
+      <div class="comment-avatar">
+        <img src="avatar-12.jpg" alt="Nicole Taylor" loading="lazy" width="40" height="40">
+      </div>
+      <div class="comment-content">
+        <div class="comment-bubble">
+          <span class="comment-author">Nicole Taylor</span>
+          <p class="comment-text">Just bought this 30 minutes ago and already watched the first module. OMG my mind is BLOWN! 🤯 Can't wait to try this tomorrow morning. I feel so hopeful for the first time in months!</p>
+        </div>
+        <div class="comment-meta">
+          <span>like</span>
+          <span>reply</span>
+          <span class="comment-time">4 h</span>
+          <div class="comment-reactions">
+            <span class="reaction-icon">🤯</span>
+            <span class="reaction-icon">🎉</span>
+            <span class="reaction-count">203</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!--
+═══════════════════════════════════════════════════════
+INSTRUÇÕES DE USO:
+═══════════════════════════════════════════════════════
+
+1. IMAGENS DOS AVATARES:
+   - Crie 12 imagens (avatar-1.jpg até avatar-12.jpg)
+   - Tamanho: 200x200px (mínimo)
+   - Formato: JPG ou WebP
+   - Coloque na mesma pasta do HTML
+
+2. PERSONALIZAÇÃO:
+   - Substitua os nomes pelos gerados pelo Gemini
+   - Substitua os textos dos comentários
+   - Ajuste os timings (8 min, 15 min, etc)
+   - Ajuste as reações (números de likes)
+
+3. ONDE INSERIR:
+   - No nep-offer-final.html, DEPOIS da seção de garantia
+   - OU no index.html, DEPOIS do vídeo
+
+4. PERFORMANCE:
+   - ✅ Lazy loading nas imagens
+   - ✅ Width/height definidos
+   - ✅ CSS inline (zero requisições)
+   - ✅ Zero JavaScript
+   - ✅ Impacto na performance: MÍNIMO
+
+5. DISCLAIMER LEGAL (ADICIONE NO RODAPÉ):
+   "Os comentários apresentados são baseados em experiências
+   típicas de clientes e servem apenas para fins ilustrativos."
+
+═══════════════════════════════════════════════════════
+-->

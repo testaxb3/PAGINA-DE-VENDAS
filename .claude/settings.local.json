@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/gabri/OneDrive/Área de Trabalho/FRANKENSTAIN/**)",
+      "Bash(npm install:*)",
+      "Bash(npm run dev:*)",
+      "Bash(dir:*)",
+      "WebSearch",
+      "Bash(find:*)",
+      "Bash(findstr:*)",
+      "Bash(nul)",
+      "Bash(.htaccess)",
+      "Bash(echo:*)",
+      "WebFetch(domain:pay.buydivinescript.com)",
+      "Bash(python create-logo-strip.py:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(copy:*)",
+      "Bash(cp:*)",
+      "Bash(cat:*)",
+      "Bash(\"/tmp/content-head.txt\")",
+      "Bash(\"/tmp/content-tail.txt\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

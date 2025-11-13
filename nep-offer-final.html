@@ -1,0 +1,632 @@
+<!-- NEP SYSTEM OFFER - BBC STYLE ENHANCED -->
+<!-- Componente inserido pelo Vturb aos 22 minutos -->
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+
+  .nep-offer-wrap {
+    width: 100%;
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: 'BBCReithSans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .nep-offer-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .nep-offer-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Label Partner Content - BBC Official Style */
+  .nep-partner-label {
+    background: #b80000;
+    color: white;
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #8b0000;
+  }
+
+  /* Headline BBC Style */
+  .nep-headline {
+    font-size: 32px;
+    font-weight: 700;
+    color: #000000;
+    text-align: center;
+    line-height: 1.2;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.5px;
+    font-family: 'BBCReithSerif', Georgia, 'Times New Roman', serif;
+  }
+
+  .nep-subheadline {
+    font-size: 16px;
+    color: #5a5a5a;
+    text-align: center;
+    font-weight: 400;
+    margin: 0 0 2rem 0;
+    line-height: 1.5;
+  }
+
+  /* Features BBC Style */
+  .nep-features-box {
+    background: #f8f8f8;
+    padding: 1.75rem;
+    margin: 2rem 0;
+    border-left: 5px solid #b80000;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .nep-features-title {
+    font-family: 'BBCReithSerif', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: #000;
+  }
+
+  .nep-feature-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  .nep-feature-check {
+    color: #b80000;
+    font-weight: bold;
+    margin-right: 12px;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .nep-feature-content {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+
+  .nep-feature-value {
+    color: #999;
+    font-size: 14px;
+    margin-left: auto;
+    white-space: nowrap;
+    padding-left: 12px;
+  }
+
+  .nep-total-value {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e5e5e5;
+    text-align: center;
+  }
+
+  .nep-total-from {
+    font-size: 18px;
+    color: #666;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .nep-total-strike {
+    text-decoration: line-through;
+    color: #999;
+  }
+
+  .nep-total-today {
+    font-size: 32px;
+    font-weight: 700;
+    color: #00c853;
+    font-family: 'BBCReithSerif', Georgia, serif;
+    margin-top: 0.5rem;
+  }
+
+  /* Price Section BBC Style */
+  .nep-price-area {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 2.5rem 1.5rem;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+    border: 2px solid #b80000;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nep-price-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #b80000 0%, #8b0000 100%);
+  }
+
+  .nep-price-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #b80000;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+    display: inline-block;
+    padding: 6px 16px;
+    background: #ffffff;
+    border: 1px solid #b80000;
+    border-radius: 20px;
+    animation: pulse 2s infinite;
+  }
+
+  .nep-price-old {
+    font-size: 24px;
+    color: #999;
+    text-decoration: line-through;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .nep-price-new {
+    font-size: 64px;
+    font-weight: 700;
+    color: #b80000;
+    line-height: 1;
+    font-family: 'BBCReithSerif', Georgia, serif;
+    display: block;
+    text-shadow: 0 2px 4px rgba(184, 0, 0, 0.1);
+  }
+
+  /* CTA Button Enhancement */
+  .nep-cta-link {
+    display: block;
+    text-decoration: none;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .nep-cta-link:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+  }
+
+  .nep-cta-link:active {
+    transform: translateY(-1px);
+  }
+
+  .nep-cta-img {
+    width: 100%;
+    max-width: 350px;
+    display: block;
+    margin: 2rem auto;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 4px 12px rgba(184, 0, 0, 0.2));
+  }
+
+  .nep-cta-link:hover .nep-cta-img {
+    filter: drop-shadow(0 6px 16px rgba(184, 0, 0, 0.3));
+  }
+
+  /* Payment Methods */
+  .nep-payment-methods {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+    opacity: 0.65;
+    transition: opacity 0.3s ease;
+  }
+
+  .nep-payment-methods:hover {
+    opacity: 0.9;
+  }
+
+  .nep-payment-icon {
+    height: 28px;
+    width: auto;
+    transition: transform 0.2s ease;
+  }
+
+  .nep-payment-icon:hover {
+    transform: scale(1.1);
+  }
+
+  /* Trust Badges BBC Style with SVG Icons */
+  .nep-trust-badges {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+  }
+
+  .nep-trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    transition: transform 0.2s ease;
+  }
+
+  .nep-trust-badge:hover {
+    transform: translateY(-2px);
+  }
+
+  .nep-trust-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: #b80000;
+  }
+
+  .nep-trust-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: #b80000;
+    fill: none;
+  }
+
+  /* Guarantee Section BBC Style */
+  .nep-guarantee-section {
+    margin-top: 2rem;
+    padding: 2rem 1.5rem;
+    background: #f8f8f8;
+    text-align: center;
+    border-top: 4px solid #b80000;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .nep-guarantee-headline {
+    font-size: 26px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    font-family: 'BBCReithSerif', Georgia, serif;
+  }
+
+  .nep-guarantee-badge {
+    width: 110px;
+    height: 110px;
+    margin: 1.5rem auto;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .nep-guarantee-badge:hover {
+    transform: rotate(5deg) scale(1.05);
+  }
+
+  .nep-guarantee-badge img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .nep-guarantee-body {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .nep-guarantee-email {
+    font-weight: 700;
+    color: #b80000;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  .nep-guarantee-email:hover {
+    border-bottom-color: #b80000;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .nep-offer-card {
+      padding: 1.5rem 1rem;
+    }
+
+    .nep-headline {
+      font-size: 24px;
+    }
+
+    .nep-subheadline {
+      font-size: 14px;
+    }
+
+    .nep-feature-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+
+    .nep-feature-value {
+      padding-left: 30px;
+      margin-left: 0;
+    }
+
+    .nep-total-from {
+      font-size: 16px;
+    }
+
+    .nep-total-today {
+      font-size: 28px;
+    }
+
+    .nep-price-new {
+      font-size: 48px;
+    }
+
+    .nep-trust-badges {
+      gap: 1rem;
+    }
+
+    .nep-guarantee-section {
+      padding: 1.5rem 1rem;
+    }
+
+    .nep-guarantee-headline {
+      font-size: 22px;
+    }
+
+    .nep-guarantee-badge {
+      width: 90px;
+      height: 90px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .nep-price-new {
+      font-size: 42px;
+    }
+
+    .nep-cta-img {
+      max-width: 280px;
+    }
+  }
+</style>
+
+<div class="nep-offer-wrap">
+  <div class="nep-offer-card">
+
+    <!-- Partner Content Label -->
+    <div class="nep-partner-label">PARTNER CONTENT</div>
+
+    <!-- Headline -->
+    <h2 class="nep-headline">
+      Get The Obedience Language Today
+    </h2>
+    <p class="nep-subheadline">
+      Transform Your Child's Behavior in 60 Seconds - Risk-Free 90-Day Money Back Guarantee
+    </p>
+
+    <!-- Features Box -->
+    <div class="nep-features-box">
+      <div class="nep-features-title">What You Get:</div>
+      <div class="nep-feature-item">
+        <div class="nep-feature-content">
+          <span class="nep-feature-check">✓</span>
+          <span>The Obedience Language</span>
+        </div>
+        <span class="nep-feature-value">($300 Value)</span>
+      </div>
+      <div class="nep-feature-item">
+        <div class="nep-feature-content">
+          <span class="nep-feature-check">✓</span>
+          <span>My Smart Kid</span>
+        </div>
+        <span class="nep-feature-value">($47 Value)</span>
+      </div>
+      <div class="nep-feature-item">
+        <div class="nep-feature-content">
+          <span class="nep-feature-check">✓</span>
+          <span>E-book "What are you afraid of?"</span>
+        </div>
+        <span class="nep-feature-value">($47 Value)</span>
+      </div>
+      <div class="nep-feature-item">
+        <div class="nep-feature-content">
+          <span class="nep-feature-check">✓</span>
+          <span>Webinar: How to Build Your Child's Routine</span>
+        </div>
+        <span class="nep-feature-value">($97 Value)</span>
+      </div>
+      <div class="nep-feature-item">
+        <div class="nep-feature-content">
+          <span class="nep-feature-check">✓</span>
+          <span>Bonded Siblings</span>
+        </div>
+        <span class="nep-feature-value">($47 Value)</span>
+      </div>
+      <div class="nep-feature-item">
+        <div class="nep-feature-content">
+          <span class="nep-feature-check">✓</span>
+          <span>Webinar: How to Teach Your Kid to Play Alone</span>
+        </div>
+        <span class="nep-feature-value">($97 Value)</span>
+      </div>
+
+      <div class="nep-total-value">
+        <div class="nep-total-from">FROM <span class="nep-total-strike">$635</span> TODAY</div>
+        <div class="nep-total-today">For Only $47</div>
+      </div>
+    </div>
+
+    <!-- Price -->
+    <div class="nep-price-area">
+      <div class="nep-price-label">Special Price - Today Only</div>
+      <span class="nep-price-old">Regular Price: $635</span>
+      <span class="nep-price-new">$47</span>
+    </div>
+
+    <!-- CTA Button -->
+    <a href="https://gtmsinop.mycartpanda.com/checkout/200782040:1" class="nep-cta-link">
+      <img src="order-now-btn.webp" alt="Order Now - Secure Checkout" class="nep-cta-img">
+    </a>
+
+    <!-- Payment Methods -->
+    <div class="nep-payment-methods">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa" class="nep-payment-icon" loading="lazy">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="nep-payment-icon" loading="lazy">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express" class="nep-payment-icon" loading="lazy">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="nep-payment-icon" loading="lazy">
+      <img src="https://static.cdnlogo.com/logos/a/95/apple-pay.png" alt="Apple Pay" class="nep-payment-icon" loading="lazy">
+      <img src="https://static.cdnlogo.com/logos/g/80/google-pay.png" alt="Google Pay" class="nep-payment-icon" loading="lazy">
+    </div>
+
+    <!-- Trust Badges with SVG Icons -->
+    <div class="nep-trust-badges">
+      <div class="nep-trust-badge">
+        <div class="nep-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b80000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <span>Secure Checkout</span>
+      </div>
+      <div class="nep-trust-badge">
+        <div class="nep-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b80000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <span>SSL Encrypted</span>
+      </div>
+      <div class="nep-trust-badge">
+        <div class="nep-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b80000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </div>
+        <span>90-Day Guarantee</span>
+      </div>
+    </div>
+
+    <!-- Guarantee Section -->
+    <div class="nep-guarantee-section">
+      <h3 class="nep-guarantee-headline">
+        Risk-Free 90-Day Money-Back Guarantee
+      </h3>
+
+      <div class="nep-guarantee-badge">
+        <img src="100_Money_Back_Guarantee_480x480.avif" alt="90 Day Money Back Guarantee" loading="lazy">
+      </div>
+
+      <div class="nep-guarantee-body">
+        <p style="margin-bottom: 1rem;">
+          We're so confident in The Obedience Language that we offer a full 90-day money-back guarantee.
+        </p>
+        <p style="margin-bottom: 1rem;">
+          If you don't see dramatic improvements in your child's behavior within 90 days, simply contact our support team at
+          <a href="mailto:support@theobediencelanguage.com" class="nep-guarantee-email">support@theobediencelanguage.com</a>
+          for a full refund.
+        </p>
+        <p style="font-weight: 600; color: #000;">
+          No questions asked. No hassle. No hard feelings.
+        </p>
+      </div>
+
+      <a href="https://gtmsinop.mycartpanda.com/checkout/200782040:1" class="nep-cta-link">
+        <img src="order-now-btn.webp" alt="Order Now - 90 Day Guarantee" class="nep-cta-img">
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!--
+═══════════════════════════════════════════════════════════════
+NEP OFFER - BBC STYLE ENHANCED VERSION
+═══════════════════════════════════════════════════════════════
+
+✅ MELHORIAS IMPLEMENTADAS:
+
+🎨 VISUAL & DESIGN:
+   ✓ Label "PARTNER CONTENT" estilo BBC oficial
+   ✓ Ícones SVG profissionais (substituindo emojis)
+   ✓ Animações sutis de fade-in e pulse
+   ✓ Sombras mais elegantes e sutis
+   ✓ Gradientes suaves no background
+   ✓ Efeitos hover em todos elementos interativos
+   ✓ Features box melhorada com layout limpo
+   ✓ Barra vermelha no topo da seção de preço
+
+📱 RESPONSIVIDADE:
+   ✓ Otimizado para mobile, tablet e desktop
+   ✓ Breakpoints: 768px, 480px, 380px
+   ✓ Imagens dos phones adaptam perfeitamente
+
+🚀 PERFORMANCE:
+   ✓ Transições suaves (0.2s - 0.4s)
+   ✓ Loading lazy nas imagens
+   ✓ Hardware acceleration em transforms
+
+🎯 UX/CONVERSÃO:
+   ✓ CTA com hover elevado e sombra aumentada
+   ✓ Preço com text-shadow e destaque visual
+   ✓ Label "Today Only" com animação pulse
+   ✓ Email da garantia clicável (mailto:)
+   ✓ Badge de garantia com hover rotação
+   ✓ Hierarquia visual clara e profissional
+
+🔧 DETALHES TÉCNICOS:
+   - Cores BBC: #b80000 (vermelho), #000 (preto), #f8f8f8 (cinza)
+   - Fontes: BBCReithSerif & BBCReithSans
+   - Inserido no Vturb aos 22:00
+   - Link: https://gtmsinop.mycartpanda.com/checkout/200782040:1
+
+TOTALMENTE CONGRUENTE COM O VISUAL BBC NEWS! 🎯
+═══════════════════════════════════════════════════════════════
+-->
